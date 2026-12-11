@@ -2,3 +2,4 @@ dist/
 node_modules/
 mock-assets/
 .DS_Store
+__pycache__/
