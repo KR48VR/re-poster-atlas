@@ -89,7 +89,8 @@ body[data-view="collection"] #app, body[data-view="page"] #app, body[data-view="
 .plane.film-night::before { background: var(--night); }
 .plane.film-paper::before { background: var(--paper); }
 /* Each sheet carries the pins of the details that sit on it. They show only when the poster is apart. */
-.lpin { position: absolute; transform: translate(-50%, -50%); width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--route); color: var(--casing); border: 3px solid var(--casing); font-size: 22px; font-weight: 700; line-height: 1; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+/* A square is one of the poster's own details. A circle is a look of yours, or a stop on a tour. The two are never the same shape. */
+.lpin { position: absolute; transform: translate(-50%, -50%); width: 42px; height: 42px; display: grid; place-items: center; border-radius: 4px; background: var(--route); color: var(--casing); border: 3px solid var(--casing); font-size: 22px; font-weight: 700; line-height: 1; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 .plate.wide.is-open .lpin { opacity: 1; transition-delay: .5s; }
 .plate.pinned:not(.wide).is-open .plane.on .lpin { opacity: 1; width: 31px; height: 31px; font-size: 17px; border-width: 2px; }   /* on a narrow screen the sheets stay stacked, so only a chosen sheet shows its pins */
 .plate.wide .plane.on .lpin { background: var(--casing); color: var(--route); border-color: var(--route); }
@@ -110,6 +111,8 @@ body[data-view="collection"] #app, body[data-view="page"] #app, body[data-view="
 .pin { position: absolute; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--route); color: var(--casing); border: 2px solid var(--casing); font-size: 12px; font-weight: 700; pointer-events: none; }
 .pin.now { width: 32px; height: 32px; font-size: 14px; background: var(--casing); color: var(--route); border-color: var(--route); }
 .pin.ahead { width: 20px; height: 20px; font-size: 11px; opacity: .72; }   /* stops still to come on the guided tour */
+.pin.old { width: 17px; height: 17px; font-size: 10px; border-width: 1.5px; opacity: .5; }   /* your earlier looks, once the path is long */
+.trail .old { opacity: .34; }
 .box { position: absolute; border: 2px solid var(--route); box-shadow: 0 0 0 1px var(--casing), inset 0 0 0 1px var(--casing); pointer-events: none; }
 .ref { position: absolute; right: 0; bottom: 0; background: var(--casing); color: var(--route); padding: 2px 8px; font-size: 13px; font-variant-numeric: tabular-nums; pointer-events: none; }
 /* Turning the layers by hand. --uy and --ux are how far the visitor has turned and tilted them. */
@@ -181,7 +184,7 @@ main { min-height: 0; min-width: 0; }
 .afoot .onit { font-size: 15px; gap: 0 18px; }
 .afoot .onit button { padding: 4px 0; }
 .onit { margin-top: 2px; }
-.onit button b { font-variant-numeric: tabular-nums; }
+.onit button b { display: inline-grid; place-items: center; min-width: 1.55em; height: 1.55em; padding: 0 .25em; margin-right: .15em; border: 1.5px solid currentColor; border-radius: 3px; font-size: .86em; line-height: 1; font-variant-numeric: tabular-nums; vertical-align: .08em; }   /* the same square as the pin on the sheet */
 .rows .onit { padding: 0 0 12px calc(2em + 8px); border-bottom: 1px solid var(--rule); }
 .tags button[aria-pressed="true"] strong { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .afoot { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.8fr) minmax(0, .95fr); gap: 12px clamp(24px, 4vw, 64px); align-items: start; padding-top: 6px; border-top: 1px solid var(--rule); }

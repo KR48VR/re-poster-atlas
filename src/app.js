@@ -6,7 +6,7 @@ const BASE = ROOT.pathname;
 const url = p => BASE + p;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = () => matchMedia('(max-width: 820px)').matches;
-const COLS = 6, LETTERS = 'ABCDEF', GAP = 62, TURN = 38, FAR = 2400;
+const COLS = 6, LETTERS = 'ABCDEF', GAP = 62, TURN = 38, FAR = 2400, KEEP = 6;   // KEEP: how many of your latest looks stay bold on the poster
 const CAVEAT = 'Layers analyse the visible artwork. They are not original production separations.';
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
 const EV = { documented: 'Documented', observation: 'In the image', interpretation: 'Visual reading', uncertain: 'Uncertain' };
@@ -61,7 +61,8 @@ function makePlate(p, { ticks = true, pull = false, loupe = false } = {}) {
   const stack = el('div', { class: 'stack', 'aria-hidden': 'true', style: `--zf:${(count - 1) / 2 * GAP}` }, planes, el('div', { class: 'veil' }));
   const flat = el('img', { class: 'flat', src: url(`img/poster/${p.id}.webp`), alt: p.alt, draggable: 'false' });
   const casing = sv('polyline', { stroke: '#111111', 'stroke-width': '6' }), route = sv('polyline', { stroke: '#ffffff', 'stroke-width': '2.5' });
-  const trail = sv('svg', { class: 'trail', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' }); trail.append(casing, route);
+  const casingOld = sv('polyline', { class: 'old', stroke: '#111111', 'stroke-width': '4' }), routeOld = sv('polyline', { class: 'old', stroke: '#ffffff', 'stroke-width': '1.5' });   // the earlier part of a long path, drawn faint
+  const trail = sv('svg', { class: 'trail', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' }); trail.append(casingOld, routeOld, casing, route);
   const marks = el('div', { class: 'marks' }), ref = el('span', { class: 'ref', hidden: true });
   const plate = el('div', { class: 'plate' }, stack, flat, trail, marks, ref);
   const input = pull && count ? el('input', { type: 'range', min: '0', max: '100', value: '0', 'aria-label': 'Pull the poster apart into its layers' }) : null;
@@ -75,7 +76,7 @@ function makePlate(p, { ticks = true, pull = false, loupe = false } = {}) {
   let timers = [], closing = null, busy = false;
   const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
   const api = {
-    p, frame, plate, planes, marks, ref, casing, route, input, count, glass,
+    p, frame, plate, planes, marks, ref, casing, route, casingOld, routeOld, input, count, glass,
     get busy() { return busy; },
     gridRef: (x, y) => LETTERS[Math.min(COLS - 1, Math.floor(x / 100 * COLS))] + (Math.min(rows - 1, Math.floor(y / 100 * rows)) + 1),
     size(pw, ph) { plate.style.setProperty('--pw', Math.round(pw) + 'px'); plate.style.setProperty('--ph', Math.round(ph) + 'px'); },
@@ -312,22 +313,24 @@ async function viewPoster(id, firstLook) {
   function drawMarks() {
     if (tour !== null) {                               // on the tour the plate shows the whole prepared route, and where we are on it
       const way = along().slice(0, tour + 1).map(r => r.x + ',' + r.y).join(' ');      // the line grows as the tour goes; stops still to come show as fainter pins
-      P.casing.setAttribute('points', way); P.route.setAttribute('points', way);
+      P.casing.setAttribute('points', way); P.route.setAttribute('points', way); P.casingOld.setAttribute('points', ''); P.routeOld.setAttribute('points', '');
       P.marks.replaceChildren();
       const b = along()[tour].b;
       if (!(S.held && !revealed)) P.marks.append(el('div', { class: 'box', style: `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%` }));
       along().forEach((r, i) => P.marks.append(el('span', { class: 'pin' + (i === tour ? ' now' : i > tour ? ' ahead' : ''), style: `left:${r.x}%;top:${r.y}%` }, String(i + 1))));
       return;
     }
-    const pts = mem.trail.map(t => t.x + ',' + t.y).join(' ');
-    P.casing.setAttribute('points', pts); P.route.setAttribute('points', pts);
+    const cut = Math.max(0, mem.trail.length - KEEP), str = a => a.map(t => t.x + ',' + t.y).join(' ');   // the last few looks stay bold; the ones before go faint, so a long path does not bury the poster
+    const older = cut ? str(mem.trail.slice(0, cut + 1)) : '', recent = str(mem.trail.slice(cut));
+    P.casingOld.setAttribute('points', older); P.routeOld.setAttribute('points', older);
+    P.casing.setAttribute('points', recent); P.route.setAttribute('points', recent);
     P.marks.replaceChildren();
     const l = last();
     if (l && !(S.held && !revealed)) {
       const b = region(l.rid).b;
       P.marks.append(el('div', { class: 'box', style: `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%` }));
     }
-    mem.trail.forEach((t, i) => P.marks.append(el('span', { class: 'pin' + (i === mem.trail.length - 1 ? ' now' : ''), style: `left:${t.x}%;top:${t.y}%` }, String(i + 1))));
+    mem.trail.forEach((t, i) => P.marks.append(el('span', { class: 'pin' + (i === mem.trail.length - 1 ? ' now' : i < cut ? ' old' : ''), style: `left:${t.x}%;top:${t.y}%` }, String(i + 1))));
   }
 
   /* the words beside the plate */
@@ -423,7 +426,7 @@ async function viewPoster(id, firstLook) {
         el('div', { class: 'ahead' }, head[1], turner),
         el('div', { class: 'anote' }, one !== null ? [el('p', { class: 'where' }, `Layer ${one + 1} of ${n} · ${p.layers[one].label}`), el('p', { class: 'sum' }, p.layers[one].desc), details(one)]
           : way ? [el('p', { class: 'where' }, way.title), el('p', { class: 'sum' }, way.text)]
-          : el('p', { class: 'sum quiet' }, 'Choose a layer to see it on its own, with the details that sit on it. The numbered pins are those details.')),
+          : el('p', { class: 'sum quiet' }, 'Choose a layer to see it on its own, with the details that sit on it. The numbered squares are those details.')),
         p.readings.length > 0 && el('div', { class: 'aways' }, el('p', { class: 'where' }, 'Read layers together'),
           el('ul', null, p.readings.map(r => el('li', null, on(el('button', { type: 'button', 'aria-pressed': is(r.layers) }, r.title), 'click', () => pick(r.layers)))))))];
   }
