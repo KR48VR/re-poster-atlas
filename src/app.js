@@ -255,7 +255,21 @@ async function viewPoster(id, firstLook) {
   const along = () => (walk ? walks[walk] : stops);                     // the stops being walked now
   const kindName = () => KINDS.find(x => x[0] === walk)[1];
   const onLayer = k => p.regions.filter(r => r.layer === k);            // the details that sit on one layer
-  p.regions.forEach(r => P.planes[r.layer]?.append(el('span', { class: 'lpin', style: `left:${r.x}%;top:${r.y}%` }, String(r.n))));   // each sheet carries the pins of its own details, seen when the poster is apart
+  P.planes.forEach((pl, k) => {                       // each sheet carries the numbers of its own details, seen when the poster is apart
+    const rs = onLayer(k); if (!rs.length) return;
+    const lines = sv('svg', { class: 'llines', viewBox: '0 0 100 100', preserveAspectRatio: 'none' }), group = el('div', { class: 'lpins' }, lines), under = [], over = [];
+    rs.forEach(r => {                                  // a square stands beside its subject, like a label on a map, and a line joins the two
+      const [x, y, ex, ey] = r.pin || [r.x, r.y];      // the line stops at the edge of the subject, so it strikes nothing through
+      if (ex !== undefined) {
+        under.push(sv('line', { class: 'case', x1: ex, y1: ey, x2: x, y2: y })); over.push(sv('line', { x1: ex, y1: ey, x2: x, y2: y }));
+        group.append(el('span', { class: 'ldot', style: `left:${ex}%;top:${ey}%` }));
+      }
+      const dx = r.x - x, dy = (r.y - y) / p.ratio, off = Math.hypot(dx, dy) > 2 && ex === undefined;   // beside its subject with no line: a small point on the square shows which way it looks
+      const a = Math.atan2(dy, dx), k = 1 / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a)));
+      group.append(el('span', { class: 'lpin' + (off ? ' to' : ''), style: `left:${x}%;top:${y}%` + (off ? `;--a:${a.toFixed(3)}rad;--k:${k.toFixed(3)}` : '') }, String(r.n)));
+    });
+    lines.append(...under, ...over); pl.append(group);
+  });
   function showLayer(k) {                             // from a detail to its layer: pull the poster apart with that sheet lit
     if (!P.input) return;
     tour = null; walk = null; P.input.value = 100; layersOn = [k];
@@ -426,7 +440,7 @@ async function viewPoster(id, firstLook) {
         el('div', { class: 'ahead' }, head[1], turner),
         el('div', { class: 'anote' }, one !== null ? [el('p', { class: 'where' }, `Layer ${one + 1} of ${n} · ${p.layers[one].label}`), el('p', { class: 'sum' }, p.layers[one].desc), details(one)]
           : way ? [el('p', { class: 'where' }, way.title), el('p', { class: 'sum' }, way.text)]
-          : el('p', { class: 'sum quiet' }, 'Choose a layer to see it on its own, with the details that sit on it. The numbered squares are those details.')),
+          : el('p', { class: 'sum quiet' }, 'Choose a layer to see it on its own, with the details that sit on it. Each numbered square stands beside the detail it marks.')),
         p.readings.length > 0 && el('div', { class: 'aways' }, el('p', { class: 'where' }, 'Read layers together'),
           el('ul', null, p.readings.map(r => el('li', null, on(el('button', { type: 'button', 'aria-pressed': is(r.layers) }, r.title), 'click', () => pick(r.layers)))))))];
   }

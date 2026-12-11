@@ -133,6 +133,8 @@ for (const t of threads) t.links.forEach((l, i) => {
 
 /* A short stamp of everything a visitor's browser might have kept from last time. It changes whenever the site does,
    so a returning visitor always gets the new files and never a mix of old and new. */
+const pinPlaces = existsSync(join(C, 'pin-places.json')) ? JSON.parse(readFileSync(join(C, 'pin-places.json'), 'utf8')) : {};   // where each numbered square stands on its sheet, clear of what it marks (scripts/pin_places.py)
+for (const p of posters) for (const r of p.regions) r.pin = (pinPlaces[p.id] || {})[r.id] || null;
 for (const f of readdirSync(join(C, 'images', 'full'))) { const p = posters.find(x => x.id === f.replace(/\.[^.]+$/, '')); if (p) p.full = f; }   // the largest picture we hold of each poster, for the closer look
 const VER = createHash('sha1').update(readFileSync(join(ROOT, 'src', 'app.js'))).update(readFileSync(join(ROOT, 'src', 'app.css'))).update(readFileSync(join(ROOT, 'src', 'search.js'))).update(readFileSync(join(ROOT, 'src', 'atlas.js'))).update(readFileSync(join(C, 'world.json'))).update(readFileSync(join(C, 'places.json')))
   .update(existsSync(join(C, 'ideas.json')) ? readFileSync(join(C, 'ideas.json')) : '')

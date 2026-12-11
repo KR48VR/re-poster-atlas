@@ -90,9 +90,22 @@ body[data-view="collection"] #app, body[data-view="page"] #app, body[data-view="
 .plane.film-paper::before { background: var(--paper); }
 /* Each sheet carries the pins of the details that sit on it. They show only when the poster is apart. */
 /* A square is one of the poster's own details. A circle is a look of yours, or a stop on a tour. The two are never the same shape. */
-.lpin { position: absolute; transform: translate(-50%, -50%); width: 42px; height: 42px; display: grid; place-items: center; border-radius: 4px; background: var(--route); color: var(--casing); border: 3px solid var(--casing); font-size: 22px; font-weight: 700; line-height: 1; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
-.plate.wide.is-open .lpin { opacity: 1; transition-delay: .5s; }
-.plate.pinned:not(.wide).is-open .plane.on .lpin { opacity: 1; width: 31px; height: 31px; font-size: 17px; border-width: 2px; }   /* on a narrow screen the sheets stay stacked, so only a chosen sheet shows its pins */
+.lpin { position: absolute; transform: translate(-50%, -50%); width: 42px; height: 42px; display: grid; place-items: center; border-radius: 4px; background: var(--route); color: var(--casing); border: 3px solid var(--casing); font-size: 22px; font-weight: 700; line-height: 1; }
+.lpin { --h: 21px; }
+.lpin.to::before { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; background: inherit; border: solid; border-color: inherit; border-width: 3px 3px 0 0; z-index: -1;
+  transform: rotate(var(--a)) translateX(calc(var(--h) * var(--k) - 1px)) rotate(45deg); }   /* a point on the side that faces the subject, like the tail of a label */
+.lpins { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease; pointer-events: none; }   /* a sheet's squares, the dots on what they mark, and the lines between */
+.llines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.llines line { stroke: #ffffff; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.llines line.case { stroke: #111111; stroke-width: 7.5; }
+.ldot { position: absolute; transform: translate(-50%, -50%); width: 15px; height: 15px; border-radius: 50%; background: var(--route); border: 3.5px solid var(--casing); }
+.plate.wide.is-open .lpins { opacity: 1; transition-delay: .5s; }
+.plate.pinned:not(.wide).is-open .plane.on .lpins { opacity: 1; }
+.plate.pinned:not(.wide).is-open .plane.on .lpin { width: 31px; height: 31px; font-size: 17px; border-width: 2px; --h: 15.5px; }
+.plate:not(.wide) .lpin.to::before { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-width: 2px 2px 0 0; }
+.plate:not(.wide) .ldot { width: 11px; height: 11px; border-width: 2.5px; }
+.plate:not(.wide) .llines line { stroke-width: 2; }
+.plate:not(.wide) .llines line.case { stroke-width: 5; }   /* on a narrow screen the sheets stay stacked, so only a chosen sheet shows its pins */
 .plate.wide .plane.on .lpin { background: var(--casing); color: var(--route); border-color: var(--route); }
 /* Pulled apart across the page: every sheet turns the same way and stands beside the next, first layer on the left. */
 .plate.wide { perspective: none; }
