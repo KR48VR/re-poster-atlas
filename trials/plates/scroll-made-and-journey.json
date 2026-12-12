@@ -1,0 +1,81 @@
+{
+ "title": "Going Upriver on the Qingming Festival",
+ "year": "1700",
+ "when": "Qing dynasty",
+ "country": "China",
+ "category": "Handscroll",
+ "creator": "Unidentified artist, after the Qingming scroll tradition",
+ "credit": "Going Upriver on the Qingming Festival, unidentified artist, Qing dynasty (1644 to 1911). The Metropolitan Museum of Art, Rogers Fund, 1911 (11.170). Open Access.",
+ "alt": "A crowded arched bridge over a river, with boats, stalls, tiled roofs and willow trees, painted in ink and colour on brown silk.",
+ "image": "work/scroll/line/whole.png",
+ "rows": [
+  {
+   "id": "s-made",
+   "kind": "motion",
+   "paint": [
+    "work/scroll/line/ground.png",
+    "work/scroll/line/whole.png",
+    "work/scroll/line/whole.png"
+   ],
+   "alpha": [
+    null,
+    "work/scroll/line/line-alpha.png",
+    "work/scroll/line/colour-alpha.png"
+   ],
+   "names": [
+    [
+     "The silk",
+     "Woven cloth, darkened to brown by age."
+    ],
+    [
+     "The ink line",
+     "Drawn first: every roof, boat, railing and figure in outline."
+    ],
+    [
+     "The colour",
+     "Laid in after the line. Most of it is spent on the people."
+    ]
+   ],
+   "stage": "paper"
+  },
+  {
+   "id": "s-journey",
+   "kind": "frames",
+   "stage": "night",
+   "files": [
+    "work/scroll/met/s16.jpg",
+    "work/scroll/met/s13.jpg",
+    "work/scroll/met/s11.jpg",
+    "work/scroll/met/s10.jpg",
+    "work/scroll/met/s08.jpg",
+    "work/scroll/met/s06.jpg"
+   ],
+   "names": [
+    [
+     "6. The palace garden",
+     "Where this version ends: a marble bridge and red walls."
+    ],
+    [
+     "5. The streets",
+     "Shops, courtyards and crowds inside the walls."
+    ],
+    [
+     "4. The city wall",
+     "A gate and a moat divide town from country."
+    ],
+    [
+     "3. The bridge",
+     "The busiest point of the whole journey."
+    ],
+    [
+     "2. The river",
+     "Boats and willows on the way in."
+    ],
+    [
+     "1. Hills outside the city",
+     "Where the scroll begins, at the right."
+    ]
+   ]
+  }
+ ]
+}

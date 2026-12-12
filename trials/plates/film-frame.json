@@ -1,0 +1,145 @@
+{
+ "image": "work/orlok-big.png",
+ "depth": "work/orlok-depth.npy",
+ "subjects": "work/orlok-subjects.npz",
+ "title": "Nosferatu: the shadow on the stairs",
+ "year": "1922",
+ "when": "1922",
+ "country": "Germany",
+ "category": "Film frame",
+ "creator": "F. W. Murnau, director. Fritz Arno Wagner, camera.",
+ "credit": "Nosferatu, eine Symphonie des Grauens, 1922. Public domain. Frames from a print at the Internet Archive.",
+ "alt": "The shadow of a hunched figure with long claws climbs a staircase wall beside a banister.",
+ "rows": [
+  {
+   "id": "f-light",
+   "kind": "light",
+   "stage": "night",
+   "names": [
+    [
+     "Deepest shadows",
+     "The shadow, the banister and the darkened edges of the frame."
+    ],
+    [
+     "Dark middle tones",
+     "The soft rim of the shadow and the wall as it falls away."
+    ],
+    [
+     "Light middle tones",
+     "Plaster in half light."
+    ],
+    [
+     "The brightest wall",
+     "The lit patch the shadow has to cross."
+    ]
+   ]
+  },
+  {
+   "id": "f-subject",
+   "kind": "subject",
+   "order": [
+    "doorway",
+    "banister",
+    "shadow"
+   ],
+   "names": [
+    [
+     "The wall",
+     "Bare plaster, lit from low and to one side."
+    ],
+    [
+     "The doorway",
+     "Where the shadow is going."
+    ],
+    [
+     "The banister",
+     "A dark diagonal for the shadow to climb."
+    ],
+    [
+     "The shadow",
+     "No body is in the shot. Only this."
+    ]
+   ]
+  },
+  {
+   "id": "f-time",
+   "kind": "frames",
+   "stage": "night",
+   "files": [
+    "work/motion/moment-1.png",
+    "work/motion/moment-2.png",
+    "work/motion/moment-3.png",
+    "work/motion/moment-4.png",
+    "work/motion/moment-5.png"
+   ],
+   "names": [
+    [
+     "At 0.4 seconds",
+     "The shadow enters at the left edge."
+    ],
+    [
+     "At 1.4 seconds",
+     "Head and shoulders rise into the light."
+    ],
+    [
+     "At 2.3 seconds",
+     "Claws raised, level with the banister."
+    ],
+    [
+     "At 3.2 seconds",
+     "Climbing. The hand reaches for the rail."
+    ],
+    [
+     "At 4.2 seconds",
+     "At the door."
+    ]
+   ]
+  },
+  {
+   "id": "f-motion",
+   "kind": "motion",
+   "paint": [
+    "work/motion/set.png",
+    "work/motion/moment-1.png",
+    "work/motion/moment-2.png",
+    "work/motion/moment-3.png",
+    "work/motion/moment-4.png",
+    "work/motion/moment-5.png"
+   ],
+   "alpha": [
+    null,
+    "work/motion/moment-1-alpha.png",
+    "work/motion/moment-2-alpha.png",
+    "work/motion/moment-3-alpha.png",
+    "work/motion/moment-4-alpha.png",
+    "work/motion/moment-5-alpha.png"
+   ],
+   "names": [
+    [
+     "The set, with nothing moving",
+     "A view the film never shows: the stairs without the shadow."
+    ],
+    [
+     "At 0.4 seconds",
+     "The shadow enters at the left edge."
+    ],
+    [
+     "At 1.4 seconds",
+     "Head and shoulders rise into the light."
+    ],
+    [
+     "At 2.3 seconds",
+     "Claws raised, level with the banister."
+    ],
+    [
+     "At 3.2 seconds",
+     "Climbing. The hand reaches for the rail."
+    ],
+    [
+     "At 4.2 seconds",
+     "At the door."
+    ]
+   ]
+  }
+ ]
+}

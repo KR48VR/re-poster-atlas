@@ -1,0 +1,101 @@
+{
+ "image": "work/vultee.png",
+ "depth": "work/vultee-depth.npy",
+ "subjects": "work/vultee-subjects.npz",
+ "title": "Operating a hand drill at Vultee-Nashville",
+ "year": "1943",
+ "when": "1943",
+ "country": "United States",
+ "category": "Photograph",
+ "creator": "Alfred T. Palmer",
+ "credit": "Alfred T. Palmer, 1943. Library of Congress, FSA/OWI Collection. No known restrictions.",
+ "alt": "A woman in a red headscarf and navy work clothes drills an aircraft panel that reflects her like a mirror.",
+ "rows": [
+  {
+   "id": "c-subject",
+   "kind": "subject",
+   "order": [
+    "frame",
+    "reflection",
+    "woman",
+    "drill"
+   ],
+   "names": [
+    [
+     "The workshop and the panel",
+     "Darkness, and the polished metal she is working on."
+    ],
+    [
+     "The frame",
+     "Pale steel that holds the panel in place."
+    ],
+    [
+     "Her reflection",
+     "A second worker, made by the shine of the metal."
+    ],
+    [
+     "The woman",
+     "Red headscarf, navy work clothes, eyes on the drill."
+    ],
+    [
+     "The drill",
+     "Bright metal at the centre, and its cable."
+    ]
+   ]
+  },
+  {
+   "id": "c-depth",
+   "kind": "depth",
+   "cuts": [
+    0.25,
+    0.58,
+    0.76
+   ],
+   "names": [
+    [
+     "Farthest: the dark workshop",
+     ""
+    ],
+    [
+     "The far end of the panel, her reflection, her face",
+     ""
+    ],
+    [
+     "The near end of the panel, her scarf, the drill",
+     ""
+    ],
+    [
+     "Nearest: her shoulder and arm",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "c-colour",
+   "kind": "colour",
+   "k": 5,
+   "names": [
+    [
+     "The dark",
+     "The workshop, the panel and her navy clothes."
+    ],
+    [
+     "Dull steel",
+     "The sheen on the panel and the folds of her shirt."
+    ],
+    [
+     "Warm browns",
+     "Her skin, and the fainter skin of her reflection."
+    ],
+    [
+     "Red",
+     "The headscarf, twice, and her nails."
+    ],
+    [
+     "Pale metal",
+     "The frame and the drill."
+    ]
+   ]
+  }
+ ]
+}

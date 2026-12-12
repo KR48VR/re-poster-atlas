@@ -1,0 +1,47 @@
+{
+ "title": "Going Upriver on the Qingming Festival",
+ "year": "1700",
+ "when": "Qing dynasty",
+ "country": "China",
+ "category": "Handscroll",
+ "creator": "Unidentified artist, after the Qingming scroll tradition",
+ "credit": "Going Upriver on the Qingming Festival, unidentified artist, Qing dynasty (1644 to 1911). The Metropolitan Museum of Art, Rogers Fund, 1911 (11.170). Open Access.",
+ "alt": "A crowded arched bridge with stalls, boats beneath it and tiled roofs beside it.",
+ "image": "work/scroll/deck.png",
+ "subjects": "work/scroll/deck-kinds.npz",
+ "rows": [
+  {
+   "id": "s-kinds",
+   "kind": "subject",
+   "stage": "paper",
+   "order": [
+    "buildings",
+    "bridge",
+    "boats",
+    "people"
+   ],
+   "names": [
+    [
+     "Ground, water and trees",
+     "What is left when everything built or alive is lifted off."
+    ],
+    [
+     "Buildings and stalls",
+     "Tiled roofs, and awnings set up along the bridge."
+    ],
+    [
+     "The bridge",
+     "One stone arch carrying a whole market."
+    ],
+    [
+     "Boats",
+     "Moored, poled along, or passing under the arch."
+    ],
+    [
+     "People",
+     "Found by the tool on its own, not pointed at one by one."
+    ]
+   ]
+  }
+ ]
+}

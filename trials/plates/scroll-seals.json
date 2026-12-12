@@ -1,0 +1,42 @@
+{
+ "title": "Going Upriver on the Qingming Festival",
+ "year": "1700",
+ "when": "Qing dynasty",
+ "country": "China",
+ "category": "Handscroll",
+ "creator": "Unidentified artist, after the Qingming scroll tradition",
+ "credit": "Going Upriver on the Qingming Festival, unidentified artist, Qing dynasty (1644 to 1911). The Metropolitan Museum of Art, Rogers Fund, 1911 (11.170). Open Access.",
+ "alt": "A page of brush-written verse on brown paper with two red seals.",
+ "image": "work/scroll/seals/whole.png",
+ "rows": [
+  {
+   "id": "s-seals",
+   "kind": "motion",
+   "paint": [
+    "work/scroll/seals/ground.png",
+    "work/scroll/seals/whole.png",
+    "work/scroll/seals/whole.png"
+   ],
+   "alpha": [
+    null,
+    "work/scroll/seals/ink-alpha.png",
+    "work/scroll/seals/seals-alpha.png"
+   ],
+   "names": [
+    [
+     "The paper",
+     "A sheet joined to the end of the scroll for later owners to write on."
+    ],
+    [
+     "The writing",
+     "Two poems in praise of the painting, brushed in ink."
+    ],
+    [
+     "The seals",
+     "Pressed in red beside each signature: the writer's mark."
+    ]
+   ],
+   "stage": "paper"
+  }
+ ]
+}
